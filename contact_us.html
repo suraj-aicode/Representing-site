@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us | TradeX Trading Institute</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1978e5",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#000000",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(25, 120, 229, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(25, 120, 229, 0.3);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(25, 120, 229, 0.4);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(25, 120, 229, 0.6);
+            transform: translateY(-2px);
+        }
+        .connection-pulse {
+            position: relative;
+        }
+        .connection-pulse::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #1978e5;
+            border-radius: 50%;
+            top: 50%;
+            right: -24px;
+            transform: translateY(-50%);
+            box-shadow: 0 0 0 rgba(25, 120, 229, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(25, 120, 229, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(25, 120, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(25, 120, 229, 0); }
+        }
+        .whatsapp-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+<style>
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: 
+                linear-gradient(to right, rgba(26, 110, 205, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(25, 120, 229, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: 50px 50px;
+            }
+        }
+
+        .bg-pulse-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, rgba(25, 120, 229, 0.03) 0%, transparent 70%);
+            animation: pulse-slow 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-slate-100 selection:bg-primary/30 ">
+    <div class="bg-grid-pattern "></div>
+    <div class="bg-pulse-overlay "></div>
+<!-- Top Navigation -->
+<header
+      class="fixed top-0 w-full z-50 glass-effect border-b border-white/5"
+    >
+      <nav
+        class="max-w-7xl mx-auto px-0 h-16 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-10">
+          <!-- Logo -->
+          <a class="flex items-center gap-2" href="#">
+            <div
+              class="w-8 h-8 bg-primary rounded flex items-center justify-center font-bold text-white"
+            >
+              M
+            </div>
+            <span class="text-xl font-extrabold tracking-tighter text-white"
+              >MARKET MONARCH<span class="text-primary">.</span></span
+            >
+          </a>
+          <!-- Navigation Links -->
+          <a class="text-sm font-medium hover:text-primary transition-colors" href="about_us.html">ABOUT US</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="#">CONTACT US</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="courses.html">COURSES</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors " href="index.html">HOME</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors " href="Live_session.html">LIVE SESSION</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="testorimol.html">TESTIMONIALS</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <!-- <a class="text-sm font-medium hover:text-white transition-colors" href="#">Login</a> -->
+          <button
+            class="bg-primary hover:bg-blue-700 text-white px-5 py-2 rounded-md text-sm font-semibold transition-all shadow-lg shadow-primary/20"
+            onclick="window.location.href = 'courses.html';"
+          >
+            Get Started
+          </button>
+        </div>
+      </nav>
+    </header>
+<main class="pt-32 pb-20">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 mb-24">
+    <div class="flex flex-col items-center text-center">
+    
+    <h2 class="text-5xl md:text-7xl font-extrabold text-white mb-6  inline-block"> Get in Touch </h2>
+    <p class="text-slate-400 text-lg max-w-2xl leading-relaxed">
+                        Have questions about our institutional trading floor or digital curriculum? Our team of active traders is ready to assist you.
+                    </p>
+    </div>
+</section>
+<!-- Contact Form & Info Cards -->
+<section class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Contact Info Column -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Info Card 1 -->
+<div class="glass-panel p-8 rounded-2xl flex flex-col gap-4 group hover:bg-primary/10 transition-all duration-300">
+<div class="size-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<h3 class="text-slate-100 font-bold text-xl mb-1">Call Us</h3>
+<p class="text-slate-400 text-sm mb-3">Available Mon-Fri, 8am-6pm GMT</p>
+<a class="text-primary font-semibold text-lg hover:underline" href="tel:+18882345678">+1 888 234-5678</a>
+</div>
+</div>
+<!-- Info Card 2 -->
+<div class="glass-panel p-8 rounded-2xl flex flex-col gap-4 group hover:bg-primary/10 transition-all duration-300">
+<div class="size-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<h3 class="text-slate-100 font-bold text-xl mb-1">Email Support</h3>
+<p class="text-slate-400 text-sm mb-3">We reply within 2 trading hours</p>
+<a class="text-primary font-semibold text-lg hover:underline" href="mailto:institutional@tradex.com">institutional@tradex.com</a>
+</div>
+</div>
+<!-- Info Card 3 -->
+<div class="glass-panel p-8 rounded-2xl flex flex-col gap-4 group hover:bg-primary/10 transition-all duration-300">
+<div class="size-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<h3 class="text-slate-100 font-bold text-xl mb-1">London HQ</h3>
+<p class="text-slate-400 text-sm mb-3">Visit our trading floor</p>
+<address class="text-slate-200 not-italic font-medium leading-relaxed">
+                            30 St Mary Axe, London<br/>EC3A 8BF, United Kingdom
+                        </address>
+</div>
+</div>
+</div>
+<!-- Form Column -->
+<div class="lg:col-span-8">
+<div class="glass-panel p-10 rounded-3xl relative overflow-hidden">
+<!-- Subtle background light -->
+<div class="absolute -top-24 -right-24 size-64 bg-primary/20 blur-[100px]"></div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+<div class="flex flex-col gap-2">
+<label class="text-slate-300 text-sm font-semibold ml-1">Full Name</label>
+<input class="w-full border border-slate-800 rounded-xl px-4 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all bg-white/5" placeholder="John Doe" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-slate-300 text-sm font-semibold ml-1">Email Address</label>
+<input class="w-full border border-slate-800 rounded-xl px-4 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all bg-white/5" placeholder="john@example.com" type="email"/>
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="text-slate-300 text-sm font-semibold ml-1">Subject</label>
+<select class="w-full border border-slate-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all appearance-none bg-white/5">
+<option class="bg-zinc-800">General Inquiry</option>
+<option class="bg-zinc-800">Institutional Partnerships</option>
+<option class="bg-zinc-800">Course Enrollment</option>
+<option class="bg-zinc-800">Technical Support</option>
+</select>
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="text-slate-300 text-sm font-semibold ml-1">Message</label>
+<textarea class="w-full border border-slate-800 rounded-xl px-4 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none bg-white/5" placeholder="How can we help you today?" rows="5"></textarea>
+</div>
+<div class="md:col-span-2 flex items-center gap-3 py-2">
+<input class="rounded border-slate-800 bg-slate-900 text-primary focus:ring-primary focus:ring-offset-background-dark bg-white/5" type="checkbox"/>
+<span class="text-slate-400 text-sm">I agree to the <a class="text-primary hover:underline" href="#">Privacy Policy</a> and terms of service.</span>
+</div>
+<button class="md:col-span-2 py-4 bg-primary text-white font-bold rounded-xl text-lg glow-button flex items-center justify-center gap-2 group" type="submit">
+<span>Send Message</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">send</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Map Section -->
+<section class="mt-24 w-full h-[500px] grayscale invert contrast-125 opacity-40 hover:opacity-80 transition-opacity duration-700 overflow-hidden relative border-y border-white/5">
+<div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+<div class="bg-primary/20 p-4 rounded-full border border-primary/50 backdrop-blur-md">
+<div class="size-8 bg-primary rounded-full animate-ping absolute"></div>
+<div class="size-8 bg-primary rounded-full relative"></div>
+</div>
+</div>
+<div class="w-full h-full bg-slate-900 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Dark stylized map of London city center" data-location="London, UK" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3nv_HQFdcR86akQJT8FKt8aOWpFHMLq7zPlaVCuTI398DiDn2A1VIhSSPNoRCc_wsxv5jdjv_4d2rzEyvImjWXBVULaPDZx-6KutGZvgGqQSQtSv8ByqoH7ey5WEP5m5-BnD-egi-aLk3hzaaPeL9NTz8QeiuKnVJv6KBPOQ7fjc9R6yiaskzMqXlrNwU69IN_ErFnXIbLs9lgFvodz8NuPHxnp9PwXMXzO6MAd6N1_HgLrsDZWyXLWi1UehFfqCF9amPpLfgJrHz"/>
+</div>
+</section>
+</main>
+
+<!-- WhatsApp Float -->
+<a class="fixed bottom-8 right-8 z-[60] group" href="https://wa.me/18882345678">
+<div class="whatsapp-float bg-[#25D366] size-16 rounded-full flex items-center justify-center shadow-2xl shadow-[#25D366]/40 relative">
+<svg class="size-8 text-white" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+</svg>
+<div class="absolute right-full mr-4 bg-slate-900 border border-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl">
+                Chat with an Expert
+            </div>
+</div>
+</a>
+</body></html>

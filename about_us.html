@@ -1,0 +1,838 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>About Market Monarch | Democratizing Markets</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1978e5",
+              "background-light": "#f6f7f8",
+              "background-dark": "#000000",
+              "surface-dark": "rgba(31, 41, 55, 0.7)",
+              "border-dark": "rgba(255, 255, 255, 0.15)",
+              "status-success": "#39FF14",
+              "status-danger": "#FF3131",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+      .glow-border:hover {
+        box-shadow: 0 0 20px rgba(25, 120, 229, 0.4);
+        border-color: #1978e5;
+      }
+      .marquee {
+        display: flex;
+        overflow: hidden;
+        user-select: none;
+        gap: 4rem;
+      }
+      .marquee-content {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-around;
+        gap: 4rem;
+        min-width: 100%;
+      }
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      .animate-scroll {
+        animation: scroll 30s linear infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden bg-black"
+  >
+    <!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 glass-effect border-b border-white/5">
+  <nav class="max-w-7xl mx-auto px-0 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-16">
+      <!-- Logo -->
+      <a class="flex items-center gap-2" href="#">
+        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center font-bold text-white">M</div>
+        <span class="text-xl font-extrabold tracking-tighter text-white">MARKET MONARCH<span class="text-primary">.</span></span>
+      </a>
+    <!-- Navigation Links -->
+    <a class="text-sm font-medium hover:text-primary transition-colors" href="#">ABOUT US</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="contact_us.html">CONTACT US</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="courses.html">COURSES</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors " href="index.html">HOME</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors " href="Live_session.html">LIVE SESSION</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="testorimol.html">TESTIMONIALS</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <!-- <a class="text-sm font-medium hover:text-white transition-colors" href="#">Login</a> -->
+      <button class="bg-primary hover:bg-blue-700 text-white px-5 py-2 rounded-md text-sm font-semibold transition-all shadow-lg shadow-primary/20" onclick="window.location.href='courses.html'"> Get Started </button>
+    </div>
+  </nav>
+</header>
+    <!-- Hero Section -->
+    <section
+      class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0 opacity-50">
+        <div
+          class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(25,120,229,0.1),transparent_70%)]"
+        ></div>
+        <!-- Abstract Grid Lines -->
+        <svg
+          class="absolute w-full h-full opacity-70"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <pattern
+              height="40"
+              id="grid"
+              patternunits="userSpaceOnUse"
+              width="40"
+            >
+              <path
+                d="M 40 0 L 0 0 0 40"
+                fill="none"
+                stroke="#1978e5"
+                stroke-width="0.5"
+              ></path>
+            </pattern>
+          </defs>
+          <rect fill="url(#grid)" height="100%" width="100%"></rect>
+        </svg>
+      </div>
+      <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        <span
+          class="inline-block py-1 px-3 rounded-full bg-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-6 border border-primary/30"
+          >Our Mission</span
+        >
+        <h1
+          class="text-5xl md:text-7xl font-black text-white leading-tight mb-8 tracking-tighter"
+        >
+          Democratizing <span class="text-primary italic">Global</span> Markets
+        </h1>
+        <p
+          class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10"
+        >
+          Empowering the next generation of traders through institutional-grade
+          education, advanced technology, and a community-first approach.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button
+            class="bg-primary px-8 py-4 rounded-xl text-white font-bold text-lg hover:shadow-[0_0_20px_rgba(25,120,229,0.5)] transition-all"
+          >
+            Explore Our Vision
+          </button>
+          <button
+            class="bg-surface-dark border border-border-dark px-8 py-4 rounded-xl text-white font-bold text-lg hover:bg-border-dark transition-all"
+          >
+            Watch Manifesto
+          </button>
+        </div>
+      </div>
+      <!-- Floating Data Decorations -->
+      <div
+        class="absolute bottom-20 left-10 hidden lg:block animate-bounce"
+        style="animation-duration: 4s"
+      >
+        <div
+          class="backdrop-blur-lg border border-white/10 p-4 rounded-xl shadow-2xl bg-white/10"
+        >
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[#39FF14]"
+              >trending_up</span
+            >
+            <div>
+              <p class="text-xs text-slate-500">BTC/USD</p>
+              <p class="text-sm font-bold text-white">$64,231.50</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- The Market Monarch Story (Timeline) -->
+    <section class="py-24 bg-gradient-to-b from-black to-[#050505] relative">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-white mb-20 text-center">
+          A Legacy of Innovation
+        </h2>
+        <div class="relative">
+          <!-- Vertical Center Line -->
+          <div
+            class="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-primary/30"
+          ></div>
+          <!-- 2010 Milestone -->
+          <div class="relative mb-24 flex items-center justify-between w-full">
+            <div class="w-[45%] text-right pr-8">
+              <h3 class="text-2xl font-bold text-primary mb-2">2010</h3>
+              <h4 class="text-xl font-bold text-white mb-2">
+                Founded in London
+              </h4>
+              <p class="text-slate-400">
+                Market Monarch began in a small office near Canary Wharf with a
+                mission to bridge the gap between retail and institutional
+                trading.
+              </p>
+            </div>
+            <div
+              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background-dark shadow-[0_0_15px_rgba(25,120,229,0.8)]"
+            ></div>
+            <div class="w-[45%]"></div>
+          </div>
+          <!-- 2014 Milestone -->
+          <div
+            class="relative mb-24 flex items-center justify-between w-full flex-row-reverse"
+          >
+            <div class="w-[45%] text-left pl-8">
+              <h3 class="text-2xl font-bold text-primary mb-2">2014</h3>
+              <h4 class="text-xl font-bold text-white mb-2">
+                Global Expansion
+              </h4>
+              <p class="text-slate-400">
+                Opened our New York and Singapore offices, becoming the first
+                cross-continent trading academy.
+              </p>
+            </div>
+            <div
+              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background-dark"
+            ></div>
+            <div class="w-[45%]"></div>
+          </div>
+          <!-- 2019 Milestone -->
+          <div class="relative mb-24 flex items-center justify-between w-full">
+            <div class="w-[45%] text-right pr-8">
+              <h3 class="text-2xl font-bold text-primary mb-2">2019</h3>
+              <h4 class="text-xl font-bold text-white mb-2">AI Integration</h4>
+              <p class="text-slate-400">
+                Launched our proprietary AI-driven market analysis engine for
+                all premium members.
+              </p>
+            </div>
+            <div
+              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background-dark"
+            ></div>
+            <div class="w-[45%]"></div>
+          </div>
+          <!-- 2024 Milestone -->
+          <div
+            class="relative flex items-center justify-between w-full flex-row-reverse"
+          >
+            <div class="w-[45%] text-left pl-8">
+              <h3 class="text-2xl font-bold text-primary mb-2">2024</h3>
+              <h4 class="text-xl font-bold text-white mb-2">
+                The 100K Milestone
+              </h4>
+              <p class="text-slate-400">
+                Officially surpassed 100,000 active students and professional
+                traders in our ecosystem.
+              </p>
+            </div>
+            <div
+              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background-dark"
+            ></div>
+            <div class="w-[45%]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Core Values -->
+    <section class="py-24 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-white mb-4">Our Core Values</h2>
+        <p class="text-slate-400">
+          The principles that guide every trade and every student.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Integrity -->
+        <div
+          class="backdrop-blur-md p-8 rounded-2xl border border-white/10 transition-all duration-300 hover:border-primary/50 hover:bg-white/10 group bg-white/10"
+        >
+          <span
+            class="material-symbols-outlined text-4xl text-primary mb-6 group-hover:scale-110 transition-transform"
+            >gavel</span
+          >
+          <h3 class="text-xl font-bold text-white mb-3">Integrity</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Absolute transparency in our educational materials and market
+            performance reporting.
+          </p>
+        </div>
+        <!-- Innovation -->
+        <div
+          class="backdrop-blur-md p-8 rounded-2xl border border-white/10 transition-all duration-300 hover:border-primary/50 hover:bg-white/10 group bg-white/10"
+        >
+          <span
+            class="material-symbols-outlined text-4xl text-primary mb-6 group-hover:scale-110 transition-transform"
+            >bolt</span
+          >
+          <h3 class="text-xl font-bold text-white mb-3">Innovation</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Constant evolution of our tools and strategies to stay ahead of
+            changing market dynamics.
+          </p>
+        </div>
+        <!-- Precision -->
+        <div
+          class="backdrop-blur-md p-8 rounded-2xl border border-white/10 transition-all duration-300 hover:border-primary/50 hover:bg-white/10 group bg-white/10"
+        >
+          <span
+            class="material-symbols-outlined text-4xl text-primary mb-6 group-hover:scale-110 transition-transform"
+            >target</span
+          >
+          <h3 class="text-xl font-bold text-white mb-3">Precision</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Meticulous risk management and technical analysis at the heart of
+            our methodology.
+          </p>
+        </div>
+        <!-- Community -->
+        <div
+          class="backdrop-blur-md p-8 rounded-2xl border border-white/10 transition-all duration-300 hover:border-primary/50 hover:bg-white/10 group bg-white/10"
+        >
+          <span
+            class="material-symbols-outlined text-4xl text-primary mb-6 group-hover:scale-110 transition-transform"
+            >groups</span
+          >
+          <h3 class="text-xl font-bold text-white mb-3">Community</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            A supportive ecosystem where professional mentors and new traders
+            grow together.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- Impact Statistics -->
+    <section class="py-20 bg-primary/5 border-y border-white/5">
+      <div
+        class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center"
+      >
+        <div>
+          <p class="text-6xl font-black text-white mb-2">100K+</p>
+          <p class="text-primary font-bold uppercase tracking-widest text-sm">
+            Success Stories
+          </p>
+        </div>
+        <div>
+          <p class="text-6xl font-black text-white mb-2">$500M+</p>
+          <p class="text-primary font-bold uppercase tracking-widest text-sm">
+            Portfolio Growth
+          </p>
+        </div>
+        <div>
+          <p class="text-6xl font-black text-white mb-2">150+</p>
+          <p class="text-primary font-bold uppercase tracking-widest text-sm">
+            Expert Mentors
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- Leadership Team -->
+    <section class="py-24 max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-white mb-4">
+          The Minds Behind Market Monarch
+        </h2>
+        <p class="text-slate-400">
+          Decades of combined institutional trading experience.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <!-- CEO -->
+        <div class="group relative overflow-hidden rounded-2xl">
+          <img
+            alt="CEO Portrait"
+            class="w-full h-[400px] object-cover transition-transform duration-500 group-hover:scale-110"
+            data-alt="Portrait of professional CEO in modern suit"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6qZxWSiIvX2H7HnPQeadilwgHws5Ol4I3D0gnFBlxsWUpfPw_tY6LgpvoFCF4_vahsWb2gmN5pC0_S-jdYxDS6o3fO1Hf4Vr3Fevk2ZDkJBytcYQPL3j2o-GF5kx0aQHeAxaSUt5TAXmgy0b7PAmA8tj8Cb-qzrUJuJWp2hasGh0azoCKPorX3e1-4Y7cftpyLyPyIpZybKWNGjhryPyF-sg5AmWFpgnta26e2B1eJLja7ICG_eQZLxisOt3znQhqD0VUrHQSn-o5"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent opacity-90"
+          ></div>
+          <div class="absolute bottom-0 left-0 p-8 w-full">
+            <p class="text-primary font-bold text-sm mb-1">Founder &amp; CEO</p>
+            <h3 class="text-2xl font-bold text-white">Alexander Sterling</h3>
+            <div
+              class="flex gap-4 mt-4 translate-y-10 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              <a
+                class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                href="#"
+              >
+                <svg class="w-5 h-5 fill-white" viewbox="0 0 24 24">
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                  ></path>
+                </svg>
+              </a>
+              <a
+                class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                href="#"
+              >
+                <svg class="w-5 h-5 fill-white" viewbox="0 0 24 24">
+                  <path
+                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Head of Research -->
+        <div class="group relative overflow-hidden rounded-2xl">
+          <img
+            alt="Head of Research"
+            class="w-full h-[400px] object-cover transition-transform duration-500 group-hover:scale-110"
+            data-alt="Portrait of professional woman leader in office"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5Zsb7Op6jMNfwhLNannJhNnEy5Ru5csdM2c_iPvPO-1z2OsDyZK0XfkWeQcjPp8tizzNkhzPXUMZ5siA87iXaYP2YhPDRIyBf4iFNJkcgULBbRLH8QAgalaSQWFAcaxSqJhDDl-BKcF6BUMZ5HhTn_qsmpmgRjmdNWuuHUmcnlvhC9fUbiH3CHojOuxvFkkjG55ilMwDVfwh4YLiKd8N3xpevz1ZpRzMh08XlotBK7WBhQifd8d3I6RBA6Q8xvhFs0YI7Fn1jEuwd"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent opacity-90"
+          ></div>
+          <div class="absolute bottom-0 left-0 p-8 w-full">
+            <p class="text-primary font-bold text-sm mb-1">Head of Research</p>
+            <h3 class="text-2xl font-bold text-white">Elena Rodriguez</h3>
+            <div
+              class="flex gap-4 mt-4 translate-y-10 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              <a
+                class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                href="#"
+              >
+                <svg class="w-5 h-5 fill-white" viewbox="0 0 24 24">
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Lead Technical Analyst -->
+        <div class="group relative overflow-hidden rounded-2xl">
+          <img
+            alt="Lead Analyst"
+            class="w-full h-[400px] object-cover transition-transform duration-500 group-hover:scale-110"
+            data-alt="Portrait of confident executive man"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHbrFIVnXDENeQsrxt-QD_-Uejx_Vk7uhl30_tKAq4cAkWVpI4NENT3DMGA_Q81UKojbr-qELsoRsvGV46QfuRNUb5JbO8skO6U7RvKGFyjBmXaRdWIHBMmF00pjL5ho1rRQbrivkgk9d3We8CYiZisAhSOaABsqcZ091j5o9YPskws_10SF0v8TUUznj4R4P-uNpPvSwxdmhvZRTymW4V5NbLxEgxPczgTG9GlGo0b7Xmu2bubh_P0zZfYQJUQaMpDTbGeSaQf1A-"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent opacity-90"
+          ></div>
+          <div class="absolute bottom-0 left-0 p-8 w-full">
+            <p class="text-primary font-bold text-sm mb-1">
+              Lead Technical Analyst
+            </p>
+            <h3 class="text-2xl font-bold text-white">Marcus Thorne</h3>
+            <div
+              class="flex gap-4 mt-4 translate-y-10 group-hover:translate-y-0 transition-transform duration-300"
+            >
+              <a
+                class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                href="#"
+              >
+                <svg class="w-5 h-5 fill-white" viewbox="0 0 24 24">
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Global Presence -->
+    <section class="py-24 bg-black overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-16 items-center">
+          <div class="lg:w-1/2">
+            <h2 class="text-4xl font-bold text-white mb-6">
+              Global Scale, Local Expertise
+            </h2>
+            <p class="text-slate-400 mb-10 text-lg">
+              We operate in the world's most vital financial hubs, providing
+              around-the-clock support and real-time insights from the floors of
+              the NYSE, LSE, and SGX.
+            </p>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 text-white">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="font-bold">London</span>
+                <span class="text-slate-500">Global HQ</span>
+              </div>
+              <div class="flex items-center gap-4 text-white">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="font-bold">New York</span>
+                <span class="text-slate-500">Technical Analysis Hub</span>
+              </div>
+              <div class="flex items-center gap-4 text-white">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="font-bold">Singapore</span>
+                <span class="text-slate-500">Forex Research</span>
+              </div>
+              <div class="flex items-center gap-4 text-white">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="font-bold">Mumbai</span>
+                <span class="text-slate-500">Emerging Markets Ops</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-1/2 relative">
+            <div
+              class="rounded-2xl border border-white/20 bg-black/40 p-2 overflow-hidden shadow-2xl backdrop-blur-sm"
+            >
+              <img
+                alt="World Map"
+                class="w-full h-auto opacity-40 grayscale"
+                data-alt="Abstract dark world map with neon connections"
+                data-location="London"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5hndMtudC1kxod1koI7i8MaE0OVQPHpTo6CozJY_9PbuOPbltbhy73gi9r6y2LiRVUgRSLg4ruFBOxU4NFIjjED7zbEO0BD9NLGm5TtsVH80ABQyosiubroUvvpe8TYl4hSWvgjIezkhDE5o3OPSdg7T7atolSHFUTinnkVSViIg1MwsnoVzXYDm3XEArOOl6dg5vOzM-9jUrYSSvkY8ghqoyBBiBbh0irUs0LendI2W4ULwreUnyXDqATJEqjDIhtjosYAVrJGWq"
+              />
+              <!-- Map Pulse Indicators -->
+              <div
+                class="absolute top-1/4 left-1/4 animate-pulse h-4 w-4 bg-primary rounded-full"
+              ></div>
+              <div
+                class="absolute top-1/3 left-1/2 animate-pulse h-4 w-4 bg-primary rounded-full delay-75"
+              ></div>
+              <div
+                class="absolute top-1/2 left-[80%] animate-pulse h-4 w-4 bg-primary rounded-full delay-150"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Institutional Partners Scrolling Marquee -->
+    <section class="py-20 border-y border-border-dark overflow-hidden">
+      <div class="text-center mb-10">
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-slate-500">
+          Trusted by Institutional Partners
+        </p>
+      </div>
+      <div class="marquee border-white/5">
+        <div class="marquee-content animate-scroll">
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >GOLDMAN SAXON</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >VANGUARD GLOBAL</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >BLOOMBERG LP</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >REUTERS INT</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >CITI CAPITAL</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >FIDELITY ASSETS</span
+          >
+        </div>
+        <!-- Duplicated for seamless loop -->
+        <div aria-hidden="true" class="marquee-content animate-scroll">
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >GOLDMAN SAXON</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >VANGUARD GLOBAL</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >BLOOMBERG LP</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >REUTERS INT</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >CITI CAPITAL</span
+          >
+          <span
+            class="text-3xl font-black text-slate-700 hover:text-primary transition-colors cursor-default"
+            >FIDELITY ASSETS</span
+          >
+        </div>
+      </div>
+    </section>
+    <!-- Our Philosophy -->
+    <section
+      class="py-24 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center"
+    >
+      <div class="order-2 lg:order-1">
+        <div class="grid grid-cols-2 gap-4">
+          <div
+            class="aspect-square backdrop-blur-md border border-white/10 rounded-3xl p-8 flex flex-col justify-end hover:bg-white/10 transition-colors bg-white/10"
+          >
+            <span class="text-4xl font-black text-primary mb-2">01</span>
+            <p class="text-white font-bold">Research Driven</p>
+          </div>
+          <div
+            class="aspect-square bg-primary rounded-3xl p-8 flex flex-col justify-end transform translate-y-8"
+          >
+            <span class="text-4xl font-black text-white/50 mb-2">02</span>
+            <p class="text-white font-bold">Risk Centric</p>
+          </div>
+          <div
+            class="aspect-square bg-primary rounded-3xl p-8 flex flex-col justify-end"
+          >
+            <span class="text-4xl font-black text-white/50 mb-2">03</span>
+            <p class="text-white font-bold">Tech Enabled</p>
+          </div>
+
+          <div
+            class="aspect-square backdrop-blur-md border mt-8 border-white/10 rounded-3xl p-8 flex flex-col justify-end hover:bg-white/10 transition-colors bg-white/10"
+          >
+            <span class="text-4xl font-black text-primary mb-2">04</span>
+            <p class="text-white font-bold">Human Touch</p>
+          </div>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <h2 class="text-4xl font-bold text-white mb-8">
+          The Market Monarch Edge
+        </h2>
+        <div class="space-y-6 text-slate-400 leading-relaxed text-lg">
+          <p>
+            We believe that markets are not just numbers; they are a reflection
+            of human psychology and global shifting tides. Our philosophy is
+            rooted in the "Golden Triangle" of trading: Technical Mastery,
+            Psychological Resilience, and Quantitative Verification.
+          </p>
+          <p>
+            Unlike traditional academies that teach static patterns, we train
+            our members to read market narratives. We don't just tell you what
+            to trade; we teach you why the market is moving and how to position
+            yourself safely ahead of the curve.
+          </p>
+          <button
+            class="text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all"
+          >
+            Read Our Full Whitepaper
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Careers/Join Us -->
+    <section class="py-24 px-6">
+      <div
+        class="max-w-5xl mx-auto bg-primary rounded-[2rem] p-12 md:p-20 text-center relative overflow-hidden"
+      >
+        <div class="absolute inset-0 opacity-10">
+          <svg height="100%" width="100%">
+            <pattern
+              height="40"
+              id="pattern-circles"
+              patternunits="userSpaceOnUse"
+              width="40"
+              x="0"
+              y="0"
+            >
+              <circle
+                cx="20"
+                cy="20"
+                fill="white"
+                fill-opacity="0.5"
+                r="10"
+              ></circle>
+            </pattern>
+            <rect
+              fill="url(#pattern-circles)"
+              height="100%"
+              width="100%"
+            ></rect>
+          </svg>
+        </div>
+        <div class="relative z-10">
+          <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+            Become a Market Monarch Mentor
+          </h2>
+          <p
+            class="text-white/80 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
+          >
+            Are you a seasoned trader with a passion for teaching? Join our
+            elite faculty and help shape the future of finance.
+          </p>
+          <button
+            class="bg-white text-primary px-10 py-5 rounded-xl font-black text-xl hover:shadow-2xl hover:-translate-y-1 transition-all" onclick="window.location.href='contact_us.html'"
+          >
+            Apply Now
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-black py-20 border-t border-slate-900 reveal">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
+          <div class="col-span-1 md:col-span-2">
+            <div class="flex items-center gap-2 mb-6">
+              <div class="bg-primary p-1 rounded">
+                
+              </div>
+              <span class="text-xl font-black tracking-tighter"
+                >MARKET MONARCH</span
+              >
+            </div>
+            <p class="text-slate-500 text-sm max-w-xs mb-6">
+              The world's leading trading academy. We empower retail traders
+              with institutional tools and insights.
+            </p>
+            <div class="flex gap-4">
+              <span
+                class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-white"
+                >brand_awareness</span
+              >
+              <span
+                class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-white"
+                >public</span
+              >
+            </div>
+          </div>
+          <div>
+            <h4
+              class="font-bold mb-6 text-sm uppercase tracking-widest text-slate-400"
+            >
+              Markets
+            </h4>
+            <ul class="space-y-4 text-sm text-slate-500">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Forex Major</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Global Indices</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Crypto Assets</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="font-bold mb-6 text-sm uppercase tracking-widest text-slate-400"
+            >
+              Academy
+            </h4>
+            <ul class="space-y-4 text-sm text-slate-500">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Trading 101</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Indicators Guide</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Risk Calculator</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="font-bold mb-6 text-sm uppercase tracking-widest text-slate-400"
+            >
+              Legal
+            </h4>
+            <ul class="space-y-4 text-sm text-slate-500">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Risk Disclosure</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Terms of Use</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p
+            class="text-xs text-slate-600 font-medium tracking-tight uppercase"
+          >
+            © 2026 Market Monarch International Institute. All rights reserved.
+          </p>
+          <div class="flex items-center gap-2">
+            <span
+              class="text-[10px] font-bold text-slate-600 uppercase tracking-widest"
+              >System Status:</span
+            >
+            <span
+              class="flex items-center gap-1.5 text-[10px] font-bold text-emerald-500 uppercase tracking-widest"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Operational
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

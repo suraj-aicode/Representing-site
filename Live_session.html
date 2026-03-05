@@ -1,0 +1,679 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Market Monarch | Terminal Live</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2563eb",
+              "vibrant-blue": "#3b82f6",
+              "light-blue": "#60a5fa",
+              "accent-green": "#22c55e",
+              "accent-red": "#ef4444",
+              "background-light": "#ffffff",
+              "background-dark": "#000000",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "4px",
+              lg: "8px",
+              xl: "12px",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #000000;
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .modern-shadow {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+      .blue-gradient-text {
+        background: linear-gradient(135deg, #ffffff 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .clean-input {
+        background: #111111;
+        border: 1px solid #333333;
+        color: #ffffff;
+        transition: border-color 0.2s;
+      }
+      .clean-input:focus {
+        border-color: #3b82f6;
+        outline: none;
+        ring: 0;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+        animation: bg-move 20s linear infinite;
+      }
+      @keyframes bg-move {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(50px, 50px);
+        }
+      }
+      .reveal-element {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      .magnetic-wrap {
+        display: inline-block;
+      }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  </head>
+  <body
+    class="bg-background-dark text-primary selection:bg-primary selection:text-black"
+  >
+    <div class="animated-bg"></div>
+    <div class="relative flex min-h-screen flex-col">
+      <!-- Navigation -->
+      <header class="fixed top-0 w-full z-50 glass-effect border-b border-white/5">
+  <nav class="max-w-7xl mx-auto px-0 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-10">
+      <!-- Logo -->
+      <a class="flex items-center gap-2" href="#">
+        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center font-bold text-white">M</div>
+        <span class="text-xl font-extrabold tracking-tighter text-white">MARKET MONARCH<span class="text-primary">.</span></span>
+      </a>
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-10">
+      <a class="text-sm font-medium  text-white hover:text-primary transition-colors" href="about_us.html">ABOUT US</a>
+      <a class="text-sm font-medium text-white hover:text-primary transition-colors" href="contact_us.html">CONTACT US</a>
+      <a class="text-sm font-medium text-white hover:text-primary transition-colors" href="courses.html">COURSES</a>
+      <a class="text-sm font-medium text-white hover:text-primary transition-colors " href="index.html">HOME</a>
+      <a class="text-sm font-medium text-white hover:text-primary transition-colors " href="#">LIVE SESSION</a>
+      <a class="text-sm font-medium text-white hover:text-primary transition-colors" href="testorimol.html">TESTIMONIALS</a>
+    </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <!-- <a class="text-sm font-medium hover:text-white transition-colors" href="#">Login</a> -->
+      <button class="bg-primary hover:bg-blue-700 text-white px-5 py-2 rounded-md text-sm font-semibold transition-all shadow-lg shadow-primary/20" onclick="window.location.href='courses.html'"> Get Started </button>
+    </div>
+  </nav>
+       </header>
+      <main class="flex-1 max-w-7xl mx-auto w-full px-6 py-12">
+        <!-- Hero Section -->
+        <section
+          class="grid lg:grid-cols-2 gap-12 items-center mb-24 reveal-element"
+        >
+          <div class="space-y-8 py-16">
+            <h2
+              class="text-5xl md:text-7xl font-black leading-none uppercase italic text-primary font-extrabold text-white"
+            >
+              Real-Time<br /><span class="blue-gradient-text">Execution</span
+              ><br />Webinar
+            </h2>
+            <p class="text-primary/70 max-w-md text-sm leading-relaxed">
+              Decrypt market movements with our high-frequency trading engine.
+              Join the next live uplink to observe industrial-grade strategies
+              in action.
+            </p>
+            <!-- Countdown -->
+            <div class="grid grid-cols-4 gap-4 max-w-md">
+              <div
+                class="bg-gray-900/50 border border-gray-800 p-4 text-center rounded-lg"
+              >
+                <div class="text-3xl font-bold text-white" id="days-val">
+                  02
+                </div>
+                <div class="text-[10px] uppercase font-semibold text-gray-500">
+                  Days
+                </div>
+              </div>
+              <div
+                class="bg-gray-900/50 border border-gray-800 p-4 text-center rounded-lg"
+              >
+                <div class="text-3xl font-bold text-white" id="hours-val">
+                  23
+                </div>
+                <div class="text-[10px] uppercase font-semibold text-gray-500">
+                  Hours
+                </div>
+              </div>
+              <div
+                class="bg-gray-900/50 border border-gray-800 p-4 text-center rounded-lg"
+              >
+                <div class="text-3xl font-bold text-white" id="mins-val">
+                  51
+                </div>
+                <div class="text-[10px] uppercase font-semibold text-gray-500">
+                  Mins
+                </div>
+              </div>
+              <div
+                class="bg-gray-900/50 border border-gray-800 p-4 text-center rounded-lg"
+              >
+                <div class="text-3xl font-bold text-white" id="secs-val">
+                  18
+                </div>
+                <div class="text-[10px] uppercase font-semibold text-gray-500">
+                  Secs
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-4">
+              <button
+                class="bg-vibrant-blue text-white px-8 py-4 font-bold uppercase text-sm rounded-lg hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 magnetic-button" onclick="window.location.href='#registration'"
+              >
+                Book a Live Session
+              </button>
+              <button
+                class="border border-gray-700 text-white px-8 py-4 font-bold uppercase text-sm rounded-lg hover:bg-gray-800 transition-all"
+              >
+                View Roadmap
+              </button>
+            </div>
+          </div>
+          <div class="relative group">
+            <div
+              class="absolute inset-0 bg-primary/20 blur-3xl rounded-full opacity-20"
+            ></div>
+            <div
+              class="relative border border-gray-800 p-1 bg-black aspect-video overflow-hidden rounded-xl shadow-2xl"
+            >
+              <div class="absolute top-4 right-4 z-10 flex gap-2">
+                <span
+                  class="flex h-2 w-2 rounded-full bg-red-600 animate-pulse"
+                ></span>
+                <span
+                  class="text-[10px] bg-red-600 text-white px-2 py-0.5 font-bold tracking-widest"
+                  >LIVE_FEED</span
+                >
+              </div>
+              <div
+                class="w-full h-full bg-cover bg-center opacity-80"
+                data-alt="Cyberpunk trading interface with complex data charts"
+                style="
+                  background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAHG77hVWNxmfkSssfTgNkD-oKD1y_GhCMjcc8ZI76n61DZwIhvyRB4NG-BZx2NUwYd6Hzd7VOetR2icAqfEnJ__d9Ufllt_IsoNQxgpWqN1712pBLNTtmnO4Bqbf9Z-XEJGSoxbkvUDB1XhSNS-UaYuxIig7Cjbgj296jAQvE8z2wwrWxaSzq_DSkwErbFKhZX35rvDFIo7OpA1JKq6M5KBVA2yJCVE_w4Cdmpx-DVZUCL6UJomIrrEQ-ewlWVW3WQHg1LXpBgQDrD&quot;);
+                "
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black to-transparent"
+              >
+                <div class="text-[10px] font-mono flex justify-between">
+                  <span>SYSTEM_NODE: JP-772</span>
+                  <span>PACKET_LOSS: 0.00%</span>
+                </div>
+              </div>
+            </div>
+            <!-- Decorative corner accents -->
+            <div
+              class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-primary"
+            ></div>
+            <div
+              class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-primary"
+            ></div>
+          </div>
+        </section>
+        <!-- Schedule Scroller -->
+        <section class="mb-24 reveal-element">
+          <div class="flex items-center justify-between mb-8">
+            <h3
+              class="text-2xl font-black uppercase flex items-center gap-2 text-primary neon-glow"
+            >
+              <span class="material-symbols-outlined text-vibrant-blue"
+                >calendar_today</span
+              >
+              Upcoming Syncs
+            </h3>
+            <div class="flex gap-2">
+              <button class="p-2 border border-primary/30 hover:bg-primary/10">
+                <span class="material-symbols-outlined text-primary"
+                  >chevron_left</span
+                >
+              </button>
+              <button class="p-2 border border-primary/30 hover:bg-primary/10">
+                <span class="material-symbols-outlined text-vibrant-blue mt-1"
+                  >chevron_right</span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="flex gap-6 overflow-x-auto pb-6 no-scrollbar">
+            <div
+              class="min-w-[300px] border border-gray-800 p-6 hover:border-vibrant-blue transition-all bg-gray-900/40 rounded-xl"
+            >
+              <div class="text-[10px] text-primary/50 mb-2">
+                DATE: 2024.08.24 // 09:00 UTC
+              </div>
+              <h4 class="text-xl font-bold mb-4 uppercase">Intraday Mastery</h4>
+              <p class="text-xs text-primary/70 mb-6">
+                Execution techniques for volatile high-volume windows. Scalping
+                methodologies.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] flex items-center gap-1"
+                  ><span class="material-symbols-outlined text-xs text-primary"
+                    >video_call</span
+                  >
+                  ZOOM_SESSION</span
+                >
+                <button
+                  class="text-[10px] border border-primary px-3 py-1 font-bold"
+                >
+                  RESERVE
+                </button>
+              </div>
+            </div>
+            <div
+              class="min-w-[300px] border border-gray-800 p-6 hover:border-vibrant-blue transition-all bg-gray-900/40 rounded-xl"
+            >
+              <div class="text-[10px] text-primary mb-2 flex justify-between">
+                <span>DATE: 2024.08.25 // 14:00 UTC</span>
+                <span
+                  class="bg-emerald-700 text-white px-2 py-0.5 text-[9px] font-bold rounded justify-center"
+                  >NEXT SESSION</span
+                >
+              </div>
+              <h4 class="text-xl font-bold mb-4 uppercase">Crypto Trading</h4>
+              <p class="text-xs text-primary/70 mb-6">
+                Decentralized liquidity analysis and order-flow tracking for
+                major pairs.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] flex items-center gap-1"
+                  ><span class="material-symbols-outlined text-xs text-primary"
+                    >meet</span
+                  >
+                  GOOGLE_MEET</span
+                >
+                <button
+                  class="text-[10px] bg-primary text-black px-3 py-1 font-bold hover:shadow-[0_0_20px_rgba(0,255,0,0.8)] bg-vibrant-blue hover:bg-blue-600 rounded-md transition-colors magnetic-button"
+                >
+                  REGISTER
+                </button>
+              </div>
+            </div>
+            <div
+              class="min-w-[300px] border border-gray-800 p-6 hover:border-vibrant-blue transition-all bg-gray-900/40 rounded-xl"
+            >
+              <div class="text-[10px] text-primary/50 mb-2">
+                DATE: 2024.08.26 // 18:30 UTC
+              </div>
+              <h4 class="text-xl font-bold mb-4 uppercase">Forex Algorithms</h4>
+              <p class="text-xs text-primary/70 mb-6">
+                Macro-economic event automation and risk mitigation strategies.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] flex items-center gap-1"
+                  ><span class="material-symbols-outlined text-xs text-primary"
+                    >video_call</span
+                  >
+                  ZOOM_SESSION</span
+                >
+                <button
+                  class="text-[10px] border border-primary px-3 py-1 font-bold"
+                >
+                  RESERVE
+                </button>
+              </div>
+            </div>
+            <div
+              class="min-w-[300px] border border-gray-800 p-6 hover:border-vibrant-blue transition-all bg-gray-900/40 rounded-xl"
+            >
+              <div class="text-[10px] text-primary/50 mb-2">
+                DATE: 2024.08.27 // 11:00 UTC
+              </div>
+              <h4 class="text-xl font-bold mb-4 uppercase">
+                Sentiment Analysis
+              </h4>
+              <p class="text-xs text-primary/70 mb-6">
+                Natural Language Processing tools for real-time news sentiment
+                weight.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] flex items-center gap-1"
+                  ><span class="material-symbols-outlined text-xs text-primary"
+                    >meet</span
+                  >
+                  GOOGLE_MEET</span
+                >
+                <button
+                  class="text-[10px] border border-primary px-3 py-1 font-bold"
+                >
+                  RESERVE
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Detailed Grid -->
+        <section class="grid md:grid-cols-2 gap-12 mb-24 reveal-element">
+          <div
+            class="p-8 border border-gray-800 bg-gray-900/30 rounded-2xl relative overflow-hidden"
+          >
+            <h3
+              class="text-2xl font-black mb-4 uppercase italic tracking-tighter text-white text-primary neon-glow"
+            >
+              Advanced Diagnostics
+            </h3>
+            <ul class="space-y-4 text-sm relative z-10">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-vibrant-blue mt-1"
+                  >chevron_right</span
+                >
+                <div>
+                  <strong class="block uppercase"
+                    >High-Frequency Tape Reading</strong
+                  >
+                  <span class="text-primary/60"
+                    >Identify iceberg orders and institutional manipulation
+                    patterns.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-vibrant-blue mt-1"
+                  >chevron_right</span
+                >
+                <div>
+                  <strong class="block uppercase"
+                    >Risk Management Matrix</strong
+                  >
+                  <span class="text-primary/60"
+                    >Automated position sizing based on real-time volatility
+                    indices.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-vibrant-blue mt-1"
+                  >chevron_right</span
+                >
+                <div>
+                  <strong class="block uppercase">Latency Optimization</strong>
+                  <span class="text-primary/60"
+                    >Server-side execution strategies to reduce slippage in fast
+                    markets.</span
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="p-8 border border-gray-800 bg-gray-900/30 rounded-2xl relative overflow-hidden"
+          >
+            <h3
+              class="text-2xl font-black mb-4 uppercase italic tracking-tighter text-white text-primary neon-glow"
+            >
+              Network Benefits
+            </h3>
+            <ul class="space-y-4 text-sm relative z-10">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-vibrant-blue mt-1"
+                  >chevron_right</span
+                >
+                <div>
+                  <strong class="block uppercase"
+                    >Proprietary Indicators</strong
+                  >
+                  <span class="text-primary/60"
+                    >Access to Market Monarch-exclusive algorithmic scripts for
+                    TradingView.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-vibrant-blue mt-1"
+                  >chevron_right</span
+                >
+                <div>
+                  <strong class="block uppercase">Private Discord Node</strong>
+                  <span class="text-primary/60"
+                    >Encrypted community for 24/7 trade coordination and
+                    feedback.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-vibrant-blue mt-1"
+                  >chevron_right</span
+                >
+                <div>
+                  <strong class="block uppercase">Live Q&amp;A Uplink</strong>
+                  <span class="text-primary/60"
+                    >Direct technical support during high-impact economic data
+                    releases.</span
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- Registration Form -->
+        <section
+          class="max-w-2xl mx-auto mb-24 reveal-element"
+          id="registration"
+        >
+          <div class="text-center mb-12">
+            <h3 class="text-4xl font-extrabold mb-2 text-white">
+              Request Access
+            </h3>
+            <p class="text-gray-500 font-medium">
+              Secure authorization for professional trading entities
+            </p>
+          </div>
+          <form class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-2">
+                <label
+                  class="text-[10px] uppercase font-bold text-primary/60 px-1"
+                  >IDENTIFIER_NAME</label
+                >
+                <input
+                  class="clean-input px-4 py-3 text-sm rounded-lg w-full bg-zinc-950"
+                  placeholder="GUEST_USER"
+                  type="text"
+                />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label
+                  class="text-[10px] uppercase font-bold text-primary/60 px-1"
+                  >COMM_UPLINK (EMAIL)</label
+                >
+                <input
+                  class="clean-input px-4 py-3 text-sm rounded-lg w-full bg-zinc-950"
+                  placeholder="USER@MARKET MONARCH.NETWORK"
+                  type="email"
+                />
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label
+                class="text-[10px] uppercase font-bold text-primary/60 px-1"
+                >TARGET_SESSION</label
+              >
+              <select
+                class="clean-input px-4 py-3 text-sm rounded-lg w-full bg-zinc-950 border-gray-800"
+              >
+                <option>SESSION_001: INTRADAY_MASTERY</option>
+                <option>SESSION_002: CRYPTO_FLUX</option>
+                <option>SESSION_003: FOREX_ALGO</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label
+                class="text-[10px] uppercase font-bold text-primary/60 px-1"
+                >ADDITIONAL_QUERY</label
+              >
+              <textarea
+                class="clean-input px-4 py-3 text-sm rounded-lg w-full bg-zinc-950"
+                placeholder="REQUEST_PARAMETERS..."
+                rows="4"
+              ></textarea>
+            </div>
+            <div class="flex items-center gap-3 py-2">
+              <input
+                class="border-primary bg-transparent text-primary focus:ring-0 h-4 w-4"
+                type="checkbox"
+              />
+              <label class="text-[10px] uppercase text-primary/50"
+                >I CONSENT TO ENCRYPTED DATA LOGGING AND MARKET ALERTS</label
+              >
+            </div>
+            <button
+              class="w-full bg-vibrant-blue text-white font-bold uppercase py-4 rounded-lg hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 magnetic-button"
+              type="submit"
+            >
+              SUBMIT_CREDENTIALS
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- Background Glitch Accents -->
+    <script>
+      // 1. Countdown Timer Logic
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + 2);
+      targetDate.setHours(targetDate.getHours() + 23);
+      targetDate.setMinutes(targetDate.getMinutes() + 51);
+      targetDate.setSeconds(targetDate.getSeconds() + 18);
+
+      function updateTimer() {
+        const now = new Date().getTime();
+        const distance = targetDate.getTime() - now;
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days-val").innerText = d
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("hours-val").innerText = h
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("mins-val").innerText = m
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("secs-val").innerText = s
+          .toString()
+          .padStart(2, "0");
+
+        if (distance < 0) clearInterval(timerInterval);
+      }
+      const timerInterval = setInterval(updateTimer, 1000);
+      updateTimer();
+
+      // 2. GSAP Scroll Animations
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray(".reveal-element").forEach((el) => {
+        gsap.to(el, {
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+        });
+      });
+
+      // 3. Magnetic Button Effect
+      const magneticButtons = document.querySelectorAll(".magnetic-button");
+      magneticButtons.forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(btn, {
+            x: x * 0.3,
+            y: y * 0.3,
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+        btn.addEventListener("mouseleave", () => {
+          gsap.to(btn, {
+            x: 0,
+            y: 0,
+            duration: 0.5,
+            ease: "elastic.out(1, 0.3)",
+          });
+        });
+      });
+
+      // 4. Registration Form Interactive Logic
+      const form = document.querySelector("form");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerText;
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = "AUTHENTICATING...";
+
+        setTimeout(() => {
+          form.innerHTML = `
+                <div class="text-center p-8 border border-accent-green bg-accent-green/10 rounded-xl">
+                    <span class="material-symbols-outlined text-5xl text-accent-green mb-4">verified_user</span>
+                    <h4 class="text-2xl font-bold text-white mb-2">ACCESS GRANTED</h4>
+                    <p class="text-sm text-gray-400">Encryption keys have been sent to your uplink. Welcome to Market Monarch Live.</p>
+                </div>
+            `;
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>

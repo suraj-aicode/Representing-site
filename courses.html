@@ -1,0 +1,1028 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Market Monarch | Master the Markets</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#1978e5",
+              "background-light": "#ffffff",
+              "background-dark": "#000000",
+              "card-dark": "#121212",
+              "accent-dark": "#181818",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              "2xl": "1rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass-panel {
+        background: rgba(25, 120, 229, 0.05);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .market-gradient {
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(25, 120, 229, 0.15),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(25, 120, 229, 0.05),
+            transparent 40%
+          );
+      }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+      .reveal-hidden {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+      }
+      .course-card {
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .course-card:hover {
+        border-color: #1978e5 !important;
+        box-shadow: 0 0 20px rgba(25, 120, 229, 0.3);
+      }
+      .drawing-line-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: rgba(25, 120, 229, 0.1);
+      }
+      .drawing-line {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 0;
+        background: #1978e5;
+        transition: height 0.1s linear;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary/30"
+  >
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden"
+    >
+      <!-- Navigation -->
+      <header class="fixed top-0 w-full z-50 glass-effect border-b border-white/5">
+  <nav class="max-w-7xl mx-auto px-0 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-10">
+      <!-- Logo -->
+      <a class="flex items-center gap-2" href="#">
+        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center font-bold text-white">M</div>
+        <span class="text-xl font-extrabold tracking-tighter text-white">MARKET MONARCH<span class="text-primary">.</span></span>
+      </a>
+    <!-- Navigation Links -->
+    <a class="text-sm font-medium hover:text-primary transition-colors" href="about_us.html">ABOUT US</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="contact_us.html">CONTACT US</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="#">COURSES</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors " href="index.html">HOME</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors " href="Live_session.html">LIVE SESSION</a>
+      <a class="text-sm font-medium hover:text-primary transition-colors" href="testorimol.html">TESTIMONIALS</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <!-- <a class="text-sm font-medium hover:text-white transition-colors" href="#">Login</a> -->
+      <button class="bg-primary hover:bg-blue-700 text-white px-5 py-2 rounded-md text-sm font-semibold transition-all shadow-lg shadow-primary/20" onclick="window.location.href='#academy'"> Get Started </button>
+    </div>
+  </nav>
+       </header>
+      <!-- Hero Section -->
+      <section
+        class="relative min-h-[85vh] flex items-center justify-center overflow-hidden border-b border-white/5 market-gradient reveal-hidden"
+      >
+        <div
+          class="absolute inset-0 opacity-20 pointer-events-none"
+          data-alt="Abstract dynamic stock market candle charts background"
+        >
+          <div
+            class="absolute top-1/4 left-10 w-64 h-64 bg-primary/20 rounded-full blur-[120px]"
+          ></div>
+          <div
+            class="absolute bottom-1/4 right-10 w-96 h-96 bg-primary/10 rounded-full blur-[150px]"
+          ></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full  mb-8"
+          >
+            <!-- <span class="relative flex h-2 w-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-2 w-2 bg-primary"
+              ></span>
+            </span> -->
+            <!-- <span
+              class="text-xs font-bold text-primary tracking-widest uppercase"
+              >Institutional Grade Trading Education</span> -->
+          </div>
+          <h1
+            class="text-6xl md:text-8xl font-black text-white leading-[0.9] tracking-tighter mb-8"
+          >
+            MASTER THE <br />
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-300"
+              >MODERN MARKETS.</span
+            >
+          </h1>
+          <p
+            class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-medium"
+          >
+            Professional-grade curricula covering Equities, Derivatives, Crypto,
+            and Advanced Quantitative Strategies. Taught by floor traders and
+            fund managers.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-6"
+          >
+            <button
+              class="w-full sm:w-auto bg-white text-background-dark px-10 py-5 rounded-xl font-black text-lg hover:bg-primary hover:text-white transition-all duration-300 group flex items-center justify-center gap-3">
+              Watch Demo Class
+              <span
+                class="material-symbols-outlined transition-transform group-hover:translate-x-1"
+                >play_circle</span
+              >
+            </button>
+            <button
+              class="w-full sm:w-auto border border-white/20 hover:border-primary px-10 py-5 rounded-xl font-bold text-lg text-white transition-all bg-white/5 backdrop-blur-sm"
+            >
+              View Curriculum
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Course Catalog -->
+      <section class="py-24 px-6 md:px-20 bg-background-dark reveal-hidden" id="courses">
+        <div class="max-w-7xl mx-auto">
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16"
+          >
+            <div>
+              <h2 class="text-4xl font-bold text-white mb-4">
+                Elite Learning Tracks
+              </h2>
+              <p class="text-slate-500 max-w-xl">
+                Filter by expertise level or asset class to find your path to
+                professional independence.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                class="px-6 py-2.5 rounded-full bg-primary text-white font-bold text-sm"
+              >
+                All Programs
+              </button>
+              <button
+                class="px-6 py-2.5 rounded-full bg-accent-dark text-slate-400 hover:text-white border border-white/5 font-bold text-sm"
+              >
+                Beginner
+              </button>
+              <button
+                class="px-6 py-2.5 rounded-full bg-accent-dark text-slate-400 hover:text-white border border-white/5 font-bold text-sm"
+              >
+                Intraday
+              </button>
+              <button
+                class="px-6 py-2.5 rounded-full bg-accent-dark text-slate-400 hover:text-white border border-white/5 font-bold text-sm"
+              >
+                Options
+              </button>
+              <button
+                class="px-6 py-2.5 rounded-full bg-accent-dark text-slate-400 hover:text-white border border-white/5 font-bold text-sm"
+              >
+                Crypto
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Course Card 1 -->
+            <div
+              class="group relative bg-accent-dark rounded-2xl border border-white/5 overflow-hidden transition-all hover:-translate-y-2 hover:border-primary/50"
+              data-category="beginner"
+            >
+              <div class="aspect-video w-full relative overflow-hidden">
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-accent-dark to-transparent z-10"
+                ></div>
+                <img
+                  class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                  data-alt="Stock market chart with professional candles"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh-9PvhXtBVn3DZIW_fhk7Sh9XQ6sph1zpS-cljM2-MpzSRndffUOrePbmZhgVxC3z0tl1m8vsljUfbHfCvEf2YAg9Os_Neh0Ymag8dj9WrGGN2MMBr4v4mzWquhcOxgonnCIAJG6wUN21m_VcyX2b5BbB0jKX1Va6i4HD9cfK8QTUeM95pwhy0HiMPM7CL6ZVRZOlPycKFtkl1mh_i-dBTH-fLIxLFN4aYFtZpOSlV6euyvWurJBVyTQ5ieXnH1zOpzLiRdfuxqdk"
+                />
+                <span
+                  class="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-[10px] font-black uppercase tracking-widest border border-green-500/30"
+                  >Active Enrollment</span
+                >
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-primary font-bold text-sm">$499.00</span>
+                  <div class="flex items-center gap-1 text-slate-500 text-xs">
+                    <span class="material-symbols-outlined text-sm"
+                      >schedule</span
+                    >
+                    12 Weeks
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  Market Foundations
+                </h3>
+                <p class="text-slate-500 text-sm mb-6 line-clamp-2">
+                  Master price action, volume analysis, and the psychological
+                  framework of professional trading.
+                </p>
+                <div class="flex items-center gap-2 mb-6">
+                  <span
+                    class="px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-slate-400 uppercase"
+                    >Online Mode</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-slate-400 uppercase"
+                    >Interactive</span
+                  >
+                </div>
+                <button
+                  class="w-full py-3 rounded-xl bg-white/5 hover:bg-primary text-white font-bold transition-colors border border-white/10 group-hover:border-primary/0"
+                >
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+            <!-- Course Card 2 -->
+            <div
+              class="group relative bg-accent-dark rounded-2xl border border-white/5 overflow-hidden transition-all hover:-translate-y-2 hover:border-primary/50"
+              data-category="intraday"
+            >
+              <div class="aspect-video w-full relative overflow-hidden">
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-accent-dark to-transparent z-10"
+                ></div>
+                <img
+                  class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                  data-alt="High frequency trading setup desk"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlC_yd83kqqz-hocGI7p7XDsuD-37OfcKS32SuXdTB_XkQX5cgLt3svLGmjjc1qqu5VpUGwp0hR6XdbIo44E5yjWhk4d0H4QMxJoxHrWGutpuwN_8a-DCU22JiatUm2LcXN_UQwP_t3dr8swE7WSIcwOpZgESpnSvDTHlUat12xC9QPXb7-xn0dEt6piSmZ4RSby9MxuVLvyFBmJFsuvCGdJIvcJL_U9D5dGqdLVqyhH_ikoIGssf3eXJKYs5Gca2863ajzvjn3I23"
+                />
+                <span
+                  class="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-[10px] font-black uppercase tracking-widest border border-blue-500/30"
+                  >Expert Track</span
+                >
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-primary font-bold text-sm">$899.00</span>
+                  <div class="flex items-center gap-1 text-slate-500 text-xs">
+                    <span class="material-symbols-outlined text-sm"
+                      >schedule</span
+                    >
+                    8 Weeks
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  Intraday Scalping
+                </h3>
+                <p class="text-slate-500 text-sm mb-6 line-clamp-2">
+                  High-velocity execution strategies for NIFTY, S&amp;P 500, and
+                  major Forex pairs.
+                </p>
+                <div class="flex items-center gap-2 mb-6">
+                  <span
+                    class="px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-slate-400 uppercase"
+                    >Live Trading</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-slate-400 uppercase"
+                    >Hybrid</span
+                  >
+                </div>
+                <button
+                  class="w-full py-3 rounded-xl bg-white/5 hover:bg-primary text-white font-bold transition-colors border border-white/10 group-hover:border-primary/0"
+                >
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+            <!-- Course Card 3 -->
+            <div
+              class="group relative bg-accent-dark rounded-2xl border border-white/5 overflow-hidden transition-all hover:-translate-y-2 hover:border-primary/50"
+              data-category="options"
+            >
+              <div class="aspect-video w-full relative overflow-hidden">
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-accent-dark to-transparent z-10"
+                ></div>
+                <img
+                  class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                  data-alt="Complex derivatives mathematics on blackboard"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfei3eaHSuzGaGAdNmStLhGWg1Rt2mMYzjEmJRBM337AMC2fm4CdRhpcmE5qo1uknEkSNpzufC2fV9Gh49Lv5rFqS41iRIgdAOAtBWnRvETiev8ZQjlHf0OW63uKars1lEa1XZ4GihkF9O0_buvdVoui_togf4w0w56wmGrte9pCLhE5V28Uxo-KT5WlkmkzRiTi_J0oLOEWyFjPP85U4AR_OEhwA02FrnSsgF1bcz-BZtSsqAbM9QlcBltP7sGdmGIg_zlN76tmJs"
+                />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-primary font-bold text-sm">$1,299.00</span>
+                  <div class="flex items-center gap-1 text-slate-500 text-xs">
+                    <span class="material-symbols-outlined text-sm"
+                      >schedule</span
+                    >
+                    16 Weeks
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  Options Mastery
+                </h3>
+                <p class="text-slate-500 text-sm mb-6 line-clamp-2">
+                  Greeks, Hedging, and Portfolio Optimization using advanced
+                  derivative structures.
+                </p>
+                <div class="flex items-center gap-2 mb-6">
+                  <span
+                    class="px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-slate-400 uppercase"
+                    >Advanced</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-slate-400 uppercase"
+                    >Mentored</span
+                  >
+                </div>
+                <button
+                  class="w-full py-3 rounded-xl bg-white/5 hover:bg-primary text-white font-bold transition-colors border border-white/10 group-hover:border-primary/0"
+                >
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+            <!-- Course Card 4 -->
+            <div
+              class="group relative bg-accent-dark rounded-2xl border border-white/5 overflow-hidden transition-all hover:-translate-y-2 hover:border-primary/50"
+              data-category="crypto"
+            >
+              <div class="aspect-video w-full relative overflow-hidden">
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-accent-dark to-transparent z-10"
+                ></div>
+                <img
+                  class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                  data-alt="Crypto blockchain node visualization"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtcJmvvRF1W11cPaMHyBnmNa3A1AffrSpVk-QhQ2Oti8yKlLMFv3qzw2sP6va_dy5XF97jed1ZFD2tmqdlq_B70gUm1FclIhH_SPaZ8YYPAEZCVi1kDOIjFKVbb2Ac6-q8RuZZYHeQa1trGw_VFQBKX2iLshCMv26N8bXK5mZhQ2lEIsGMXE4MpJ0JVsCBa8PUCLsbw0c-64UbQy12OeT7rf5OydlMfE_D9VBPjOaVG6tz4iF0x-R_fLLZ8eWLzbawMYP29gU_yUbY"
+                />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-primary font-bold text-sm">$699.00</span>
+                  <div class="flex items-center gap-1 text-slate-500 text-xs">
+                    <span class="material-symbols-outlined text-sm"
+                      >schedule</span
+                    >
+                    10 Weeks
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">
+                  Crypto Quantitative
+                </h3>
+                <p class="text-slate-500 text-sm mb-6 line-clamp-2">
+                  DeFi, On-chain analytics, and algorithmic trading in the 24/7
+                  crypto markets.
+                </p>
+                <div class="flex items-center gap-2 mb-6">
+                  <span
+                    class="px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-slate-400 uppercase"
+                    >Online</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-slate-400 uppercase"
+                    >Algorithmic</span
+                  >
+                </div>
+                <button
+                  class="w-full py-3 rounded-xl bg-white/5 hover:bg-primary text-white font-bold transition-colors border border-white/10 group-hover:border-primary/0"
+                >
+                  Enroll Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Featured Deep Dive -->
+      <section
+        class="py-24 px-6 md:px-20 bg-background-dark border-t border-white/5 reveal-hidden"
+      >
+        <div class="max-w-7xl mx-auto">
+          <div class="drawing-line-container hidden lg:block">
+            <div class="drawing-line" id="scroll-line"></div>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-20 items-center">
+            <div>
+              <h2 class="text-5xl font-black text-white mb-8 leading-tight">
+                Advanced Options <br />
+                &amp; Hedging
+              </h2>
+              <div class="space-y-6 mb-12">
+                <div class="group border-b border-white/10 pb-4">
+                  <div class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">
+                      01. The Options Greeks
+                    </h4>
+                    <span class="material-symbols-outlined text-primary"
+                      >add</span
+                    >
+                  </div>
+                  <div class="hidden mt-4 text-slate-500 text-sm">
+                    Deep dive into Delta, Gamma, Theta, and Vega to manage risk
+                    exposure.
+                  </div>
+                </div>
+                <div class="group border-b border-white/10 pb-4">
+                  <div class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">
+                      02. Complex Multi-Leg Spreads
+                    </h4>
+                    <span class="material-symbols-outlined text-primary"
+                      >lock</span
+                    >
+                  </div>
+                </div>
+                <div class="group border-b border-white/10 pb-4">
+                  <div class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">
+                      03. Volatility Arbitrage
+                    </h4>
+                    <span class="material-symbols-outlined text-primary"
+                      >lock</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-12">
+                <div>
+                  <p
+                    class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-4"
+                  >
+                    Tools Covered
+                  </p>
+                  <div class="flex gap-4">
+                    <div
+                      class="size-10 bg-accent-dark rounded flex items-center justify-center border border-white/5 grayscale hover:grayscale-0 transition-all cursor-help"
+                      title="TradingView"
+                    >
+                      <span class="material-symbols-outlined text-blue-400"
+                        >show_chart</span
+                      >
+                    </div>
+                    <div
+                      class="size-10 bg-accent-dark rounded flex items-center justify-center border border-white/5 grayscale hover:grayscale-0 transition-all cursor-help"
+                      title="MetaTrader"
+                    >
+                      <span class="material-symbols-outlined text-orange-400"
+                        >monitoring</span
+                      >
+                    </div>
+                    <div
+                      class="size-10 bg-accent-dark rounded flex items-center justify-center border border-white/5 grayscale hover:grayscale-0 transition-all cursor-help"
+                      title="Excel Analytics"
+                    >
+                      <span class="material-symbols-outlined text-green-400"
+                        >table_chart</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <p
+                    class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-4"
+                  >
+                    Certifications
+                  </p>
+                  <div class="flex items-center gap-2 text-white font-bold">
+                    <span class="material-symbols-outlined text-primary"
+                      >verified</span
+                    >
+                    NSE / NISM Ready
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="relative">
+              <div
+                class="absolute -top-10 -right-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"
+              ></div>
+              <div class="glass-panel p-8 rounded-2xl relative z-10">
+                <div class="flex items-center gap-6 mb-8">
+                  <div class="size-20 rounded-2xl overflow-hidden bg-slate-800">
+                    <img
+                      class="w-full h-full object-cover"
+                      data-alt="Professional male trading instructor in suit"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6ZYysPPXJ-bY0sUTXJRu8jdLZIxq-1OBFBaYFTFNQ12_JqM6cnZhHW4bFVDJqIHAcR90-Sdq9w0u0XUpo9QfB8mCZfi0P94AuHAVPg4GFvBDiVmNam_9AdwB8NxCLkBJsBMFTTeHYtp0hvPRXTcmZQIwk2hICpVhH-tUvF6jIHIs3tK-btmO3s0QnUrr6pddPOO9qjhxCxWR3G8AOw6mdsXVnTufrrCGMor3Anx09QSy5a37OgkgfC6yyYQpi8nGwgogi8l6KfUub"
+                    />
+                  </div>
+                  <div>
+                    <h4 class="text-xl font-bold text-white">David Sinclair</h4>
+                    <p class="text-primary text-sm font-semibold">
+                      Ex-Goldman Floor Trader
+                    </p>
+                  </div>
+                </div>
+                <p class="text-slate-400 leading-relaxed italic mb-8">
+                  "In the modern market, you don't trade assets, you trade
+                  volatility. This course is designed to transition you from a
+                  directional gambler to a quantitative risk manager."
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                  <div
+                    class="bg-background-dark/50 p-4 rounded-xl border border-white/5"
+                  >
+                    <p class="text-2xl font-black text-white">15+</p>
+                    <p
+                      class="text-slate-500 text-[10px] uppercase font-bold tracking-widest"
+                    >
+                      Years Experience
+                    </p>
+                  </div>
+                  <div
+                    class="bg-background-dark/50 p-4 rounded-xl border border-white/5"
+                  >
+                    <p class="text-2xl font-black text-white">4k+</p>
+                    <p
+                      class="text-slate-500 text-[10px] uppercase font-bold tracking-widest"
+                    >
+                      Students Mentored
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="mt-12 bg-accent-dark/40 border border-primary/20 p-8 rounded-2xl"
+              >
+                <h4 class="text-white font-bold mb-4">Who should join?</h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3 text-slate-400 text-sm">
+                    <span class="material-symbols-outlined text-primary text-lg"
+                      >check_circle</span
+                    >
+                    Full-time traders looking to move beyond simple indicators.
+                  </li>
+                  <li class="flex items-start gap-3 text-slate-400 text-sm">
+                    <span class="material-symbols-outlined text-primary text-lg"
+                      >check_circle</span
+                    >
+                    Portfolio managers seeking advanced hedging techniques.
+                  </li>
+                  <li class="flex items-start gap-3 text-slate-400 text-sm">
+                    <span class="material-symbols-outlined text-primary text-lg"
+                      >check_circle</span
+                    >
+                    Engineering &amp; Finance graduates pursuing career in HFT
+                    firms.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+    <section class="py-24 px-6 md:px-20 bg-background-dark reveal-hidden">
+    <div class="max-w-3xl mx-auto">
+
+        <div class="text-center mb-16">
+        <h2 class="text-4xl font-black text-white mb-4">
+            Common Inquiries
+        </h2>
+        <p class="text-slate-500">
+            Everything you need to know about joining the Market Monarch academy.
+        </p>
+        </div>
+
+        <div class="space-y-4">
+
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-accent-dark rounded-xl border border-white/5 p-6 hover:border-primary/40 transition-all">
+
+            <div class="faq-question flex items-center justify-between cursor-pointer">
+            <h4 class="text-white font-bold">
+                Is there any prior knowledge required?
+            </h4>
+
+            <span class="material-symbols-outlined text-slate-500 transition-transform faq-icon">
+                expand_more
+            </span>
+            </div>
+
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 text-slate-400">
+            <p class="mt-4">
+                No prior knowledge is required. The course starts from the basics
+                and gradually moves toward advanced trading strategies.
+            </p>
+            </div>
+
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-accent-dark rounded-xl border border-white/5 p-6 hover:border-primary/40 transition-all">
+
+            <div class="faq-question flex items-center justify-between cursor-pointer">
+            <h4 class="text-white font-bold">
+                Do you provide capital to students?
+            </h4>
+
+            <span class="material-symbols-outlined text-slate-500 transition-transform faq-icon">
+                expand_more
+            </span>
+            </div>
+
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 text-slate-400">
+            <p class="mt-4">
+                Selected students may receive funded trading opportunities after
+                completing the course and passing evaluation stages.
+            </p>
+            </div>
+
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-accent-dark rounded-xl border border-white/5 p-6 hover:border-primary/40 transition-all">
+
+            <div class="faq-question flex items-center justify-between cursor-pointer">
+            <h4 class="text-white font-bold">
+                Can I access the course recordings?
+            </h4>
+
+            <span class="material-symbols-outlined text-slate-500 transition-transform faq-icon">
+                expand_more
+            </span>
+            </div>
+
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 text-slate-400">
+            <p class="mt-4">
+                Yes. All live sessions are recorded and made available to students
+                for future revision.
+            </p>
+            </div>
+
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-accent-dark rounded-xl border border-white/5 p-6 hover:border-primary/40 transition-all">
+
+            <div class="faq-question flex items-center justify-between cursor-pointer">
+            <h4 class="text-white font-bold">
+                Are there installment plans for fees?
+            </h4>
+
+            <span class="material-symbols-outlined text-slate-500 transition-transform faq-icon">
+                expand_more
+            </span>
+            </div>
+
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 text-slate-400">
+            <p class="mt-4">
+                Yes. Flexible installment options are available to make the course
+                affordable for students.
+            </p>
+            </div>
+
+        </div>
+
+        </div>
+    </div>
+    </section>
+    
+      <!-- Final CTA -->
+      <section
+        class="relative py-24 px-6 md:px-20 overflow-hidden reveal-hidden"
+      >
+        <div class="absolute inset-0 bg-primary/10 z-0"></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-background-dark via-transparent to-background-dark z-10"
+        ></div>
+        <div
+          class="max-w-5xl mx-auto relative z-20 bg-background-dark border border-white/10 p-12 md:p-20 rounded-3xl text-center shadow-2xl"
+        >
+          <h2
+            class="text-4xl md:text-6xl font-black text-white mb-8 leading-none"
+          >
+            READY TO <br />
+            TRADE LIKE AN INSTITUTION?
+          </h2>
+          <p class="text-slate-400 text-lg mb-12 max-w-xl mx-auto">
+            Join 15,000+ active traders worldwide and get lifetime access to our
+            proprietary trading terminal and community.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-6"
+          >
+            <button
+              class="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-12 py-5 rounded-xl font-black text-xl shadow-lg shadow-primary/25 transition-all transform hover:scale-105" onclick="window.location.href='#courses'"
+            >
+              Enroll Now
+            </button>
+            <button
+              class="w-full sm:w-auto flex items-center justify-center gap-2 text-white font-bold hover:text-primary transition-colors border border-white/20 hover:border-primary px-12 py-5 rounded-xl bg-white/5 backdrop-blur-sm" onclick="window.location.href='contact_us.html'"
+            >
+              <span class="material-symbols-outlined">call</span>
+              Request Callback
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- Footer -->
+      <footer class="bg-black py-20 border-t border-slate-900 reveal">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
+          <div class="col-span-1 md:col-span-2">
+            <div class="flex items-center gap-2 mb-6">
+              <div class="bg-primary p-1 rounded">
+              </div>
+              <span class="text-xl font-black tracking-tighter"
+                >MARKET MONARCH</span
+              >
+            </div>
+            <p class="text-slate-500 text-sm max-w-xs mb-6">
+              The world's leading trading academy. We empower retail traders
+              with institutional tools and insights.
+            </p>
+            <div class="flex gap-4">
+              <span
+                class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-white"
+                >brand_awareness</span
+              >
+              <span
+                class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-white"
+                >public</span
+              >
+            </div>
+          </div>
+          <div>
+            <h4
+              class="font-bold mb-6 text-sm uppercase tracking-widest text-slate-400"
+            >
+              Markets
+            </h4>
+            <ul class="space-y-4 text-sm text-slate-500">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Forex Major</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Global Indices</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Crypto Assets</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="font-bold mb-6 text-sm uppercase tracking-widest text-slate-400"
+            >
+              Academy
+            </h4>
+            <ul class="space-y-4 text-sm text-slate-500">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Trading 101</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Indicators Guide</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Risk Calculator</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              class="font-bold mb-6 text-sm uppercase tracking-widest text-slate-400"
+            >
+              Legal
+            </h4>
+            <ul class="space-y-4 text-sm text-slate-500">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Risk Disclosure</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Terms of Use</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p
+            class="text-xs text-slate-600 font-medium tracking-tight uppercase"
+          >
+            © 2026 Market Monarch International Institute. All rights reserved.
+          </p>
+          <div class="flex items-center gap-2">
+            <span
+              class="text-[10px] font-bold text-slate-600 uppercase tracking-widest"
+              >System Status:</span
+            >
+            <span
+              class="flex items-center gap-1.5 text-[10px] font-bold text-emerald-500 uppercase tracking-widest"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Operational
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    </div>
+
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Reveal Animations
+      gsap.utils.toArray(".reveal-hidden").forEach((section) => {
+        gsap.to(section, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 1.2,
+          ease: "power4.out",
+        });
+      });
+
+      // 2. Counting Animations
+      const counters = document.querySelectorAll(".font-black.text-white");
+      counters.forEach((counter) => {
+        const text = counter.innerText;
+        if (text.includes("+") || text.includes("k")) {
+          const numericValue = parseFloat(text.replace(/[^0-9.]/g, ""));
+          const suffix = text.replace(/[0-9.]/g, "");
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            scrollTrigger: { trigger: counter, start: "top 90%" },
+            val: numericValue,
+            duration: 2,
+            onUpdate: () => (counter.innerText = Math.floor(obj.val) + suffix),
+          });
+        }
+      });
+
+      // 3. Course Filtering
+      const filters = document.querySelectorAll(".flex.flex-wrap.gap-2 button");
+      const cards = document.querySelectorAll(".grid-cols-1 > div");
+
+      filters.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const category = btn.innerText.toLowerCase().replace(" ", "");
+          filters.forEach((b) =>
+            b.classList.replace("bg-primary", "bg-accent-dark"),
+          );
+          btn.classList.replace("bg-accent-dark", "bg-primary");
+
+          cards.forEach((card) => {
+            const cardCat = card.getAttribute("data-category");
+            if (category === "allprograms" || cardCat === category) {
+              gsap.to(card, {
+                opacity: 1,
+                scale: 1,
+                duration: 0.4,
+                display: "block",
+              });
+            } else {
+              gsap.to(card, {
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.4,
+                display: "none",
+              });
+            }
+          });
+        });
+      });
+
+      // 4. Smooth Accordions
+      const accordions = document.querySelectorAll(
+        ".group.border-b, .bg-accent-dark.rounded-xl",
+      );
+      accordions.forEach((acc) => {
+        acc.addEventListener("click", () => {
+          const content = acc.querySelector(".hidden, .mt-4");
+          if (content) {
+            const isHidden = content.classList.contains("hidden");
+            if (isHidden) {
+              content.classList.remove("hidden");
+              gsap.from(content, {
+                height: 0,
+                opacity: 0,
+                duration: 0.5,
+                ease: "power2.out",
+              });
+            } else {
+              gsap.to(content, {
+                height: 0,
+                opacity: 0,
+                duration: 0.3,
+                onComplete: () => content.classList.add("hidden"),
+                clearProps: "all",
+              });
+            }
+          }
+        });
+      });
+
+      // 5. Magnetic Hover
+      const magneticBtns = document.querySelectorAll(".bg-primary, .bg-white");
+      magneticBtns.forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3 });
+        });
+        btn.addEventListener("mouseleave", () => {
+          gsap.to(btn, {
+            x: 0,
+            y: 0,
+            duration: 0.5,
+            ease: "elastic.out(1, 0.3)",
+          });
+        });
+      });
+
+      // 6. Drawing Line
+      gsap.to("#scroll-line", {
+        scrollTrigger: {
+          trigger: "section:nth-of-type(3)",
+          start: "top center",
+          end: "bottom center",
+          scrub: true,
+        },
+        height: "100%",
+      });
+    </script>
+  </body>
+</html>
